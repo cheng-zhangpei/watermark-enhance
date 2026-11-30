@@ -1,0 +1,4002 @@
+{
+  "schema_version": 1,
+  "seed": 20261130,
+  "python": "3.11.3",
+  "opencv": "5.1.0",
+  "numpy": "2.4.6",
+  "pillow": "13.0.0",
+  "reference_size": [
+    960,
+    720
+  ],
+  "strength": 3,
+  "candidate_count": 32,
+  "thresholds": {
+    "min_score": 0.08,
+    "min_margin": 0.035,
+    "min_pixels": 18000
+  },
+  "positives": {
+    "correct": 107,
+    "rejected": 37,
+    "incorrect": 0,
+    "false_positive": 0,
+    "n": 144
+  },
+  "negatives": {
+    "correct": 0,
+    "rejected": 55,
+    "incorrect": 0,
+    "false_positive": 0,
+    "n": 55
+  },
+  "by_case": {
+    "raw": {
+      "correct": 7,
+      "rejected": 1,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "crop_center": {
+      "correct": 6,
+      "rejected": 2,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "crop_corner": {
+      "correct": 6,
+      "rejected": 2,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "crop_small": {
+      "correct": 1,
+      "rejected": 7,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "mild_full": {
+      "correct": 14,
+      "rejected": 2,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "medium_full": {
+      "correct": 14,
+      "rejected": 2,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "medium_crop_center": {
+      "correct": 12,
+      "rejected": 4,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "medium_crop_corner": {
+      "correct": 11,
+      "rejected": 5,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "strong_full": {
+      "correct": 12,
+      "rejected": 4,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "strong_crop": {
+      "correct": 8,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "medium_manual_corners": {
+      "correct": 16,
+      "rejected": 0,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 16
+    },
+    "negative_unmarked_raw": {
+      "correct": 0,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "negative_unmarked_medium": {
+      "correct": 0,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "negative_unmarked_medium_corners": {
+      "correct": 0,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "negative_unmarked_strong": {
+      "correct": 0,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "negative_wrong_key": {
+      "correct": 0,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "negative_missing_id": {
+      "correct": 0,
+      "rejected": 8,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 8
+    },
+    "negative_wrong_reference": {
+      "correct": 0,
+      "rejected": 7,
+      "incorrect": 0,
+      "false_positive": 0,
+      "n": 7
+    }
+  },
+  "image_quality": [
+    {
+      "image": "dashboard",
+      "psnr_db": 41.04521237274249,
+      "abs_diff_p95": 5.0,
+      "abs_diff_max": 9,
+      "changed_rgb_values_pct": 63.11617476851852
+    },
+    {
+      "image": "document",
+      "psnr_db": 40.8304068509749,
+      "abs_diff_p95": 5.0,
+      "abs_diff_max": 10,
+      "changed_rgb_values_pct": 64.37784529320987
+    },
+    {
+      "image": "night",
+      "psnr_db": 40.28142003029116,
+      "abs_diff_p95": 5.0,
+      "abs_diff_max": 9,
+      "changed_rgb_values_pct": 88.16695601851852
+    },
+    {
+      "image": "color",
+      "psnr_db": 40.61257818390126,
+      "abs_diff_p95": 4.0,
+      "abs_diff_max": 9,
+      "changed_rgb_values_pct": 87.89158950617283
+    },
+    {
+      "image": "map",
+      "psnr_db": 41.18602169220213,
+      "abs_diff_p95": 4.0,
+      "abs_diff_max": 9,
+      "changed_rgb_values_pct": 87.52232831790123
+    },
+    {
+      "image": "chart",
+      "psnr_db": 41.15908863480824,
+      "abs_diff_p95": 5.0,
+      "abs_diff_max": 9,
+      "changed_rgb_values_pct": 62.94473379629629
+    },
+    {
+      "image": "sparse",
+      "psnr_db": 42.73067089871125,
+      "abs_diff_p95": 3.0,
+      "abs_diff_max": 8,
+      "changed_rgb_values_pct": 85.69468557098764
+    },
+    {
+      "image": "flat",
+      "psnr_db": 42.91633323591907,
+      "abs_diff_p95": 3.0,
+      "abs_diff_max": 5,
+      "changed_rgb_values_pct": 85.55541087962963
+    }
+  ],
+  "rows": [
+    {
+      "image": "dashboard",
+      "case": "raw",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.916401743888855,
+      "margin": 0.9047974543645978,
+      "visible_fraction": 0.7416840277777778,
+      "inliers": 368,
+      "median_reprojection_error": 0.06896230578422546
+    },
+    {
+      "image": "dashboard",
+      "case": "crop_center",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5303332209587097,
+      "margin": 0.5123737398535013,
+      "visible_fraction": 0.11649305555555556,
+      "inliers": 36,
+      "median_reprojection_error": 0.06293132901191711
+    },
+    {
+      "image": "dashboard",
+      "case": "crop_corner",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6144198775291443,
+      "margin": 0.5939662586897612,
+      "visible_fraction": 0.12461950231481482,
+      "inliers": 125,
+      "median_reprojection_error": 0.05430243909358978
+    },
+    {
+      "image": "dashboard",
+      "case": "crop_small",
+      "expected_id": "source-005",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "matches are too concentrated",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "dashboard",
+      "case": "mild_full",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.7373089790344238,
+      "margin": 0.7250466560944915,
+      "visible_fraction": 0.7031597222222222,
+      "inliers": 185,
+      "median_reprojection_error": 0.20221611857414246
+    },
+    {
+      "image": "dashboard",
+      "case": "mild_full",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5306355953216553,
+      "margin": 0.5183917498216033,
+      "visible_fraction": 0.706021412037037,
+      "inliers": 195,
+      "median_reprojection_error": 0.22869108617305756
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_full",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5077088475227356,
+      "margin": 0.5013310578651726,
+      "visible_fraction": 0.6799363425925926,
+      "inliers": 122,
+      "median_reprojection_error": 0.2195795774459839
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_full",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5177592635154724,
+      "margin": 0.5064145922660828,
+      "visible_fraction": 0.6994675925925926,
+      "inliers": 120,
+      "median_reprojection_error": 0.3369618356227875
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_crop_center",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.37394699454307556,
+      "margin": 0.3557510059326887,
+      "visible_fraction": 0.11116753472222222,
+      "inliers": 18,
+      "median_reprojection_error": 0.1474684774875641
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_crop_center",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.335653692483902,
+      "margin": 0.3205046961084008,
+      "visible_fraction": 0.12084635416666667,
+      "inliers": 15,
+      "median_reprojection_error": 0.29319578409194946
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_crop_corner",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4777575433254242,
+      "margin": 0.45993526838719845,
+      "visible_fraction": 0.13832465277777778,
+      "inliers": 47,
+      "median_reprojection_error": 0.22119785845279694
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_crop_corner",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4509615898132324,
+      "margin": 0.4301831405609846,
+      "visible_fraction": 0.14762876157407406,
+      "inliers": 41,
+      "median_reprojection_error": 0.33635666966438293
+    },
+    {
+      "image": "dashboard",
+      "case": "strong_full",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.26396843791007996,
+      "margin": 0.25673450576141477,
+      "visible_fraction": 0.641953125,
+      "inliers": 77,
+      "median_reprojection_error": 0.3693125545978546
+    },
+    {
+      "image": "dashboard",
+      "case": "strong_full",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.33795592188835144,
+      "margin": 0.3285863772034645,
+      "visible_fraction": 0.6978703703703704,
+      "inliers": 102,
+      "median_reprojection_error": 0.2940133213996887
+    },
+    {
+      "image": "dashboard",
+      "case": "strong_crop",
+      "expected_id": "source-005",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "dashboard",
+      "case": "strong_crop",
+      "expected_id": "source-005",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_manual_corners",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.489096999168396,
+      "margin": 0.48227355210110545,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "dashboard",
+      "case": "medium_manual_corners",
+      "expected_id": "source-005",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-005",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.5063098073005676,
+      "margin": 0.49512351397424936,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.008526825346052647,
+      "margin": 0.0003088219091296196,
+      "visible_fraction": 0.7577112268518519,
+      "inliers": 576,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.0054144831374287605,
+      "margin": 0.0008236351422965527,
+      "visible_fraction": 0.6582103587962963,
+      "inliers": 135,
+      "median_reprojection_error": 0.3496679961681366
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.005148561205714941,
+      "margin": 0.0011998419649899006,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.013753981329500675,
+      "margin": 0.001947644166648388,
+      "visible_fraction": 0.6007609953703704,
+      "inliers": 68,
+      "median_reprojection_error": 0.9788724780082703
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.00892898254096508,
+      "margin": 0.0012813368812203407,
+      "visible_fraction": 0.6915219907407407,
+      "inliers": 124,
+      "median_reprojection_error": 0.3458958864212036
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.008731145411729813,
+      "margin": 0.0009169876575469971,
+      "visible_fraction": 0.6915219907407407,
+      "inliers": 124,
+      "median_reprojection_error": 0.3458958864212036
+    },
+    {
+      "image": "dashboard",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "document",
+      "case": "raw",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9259318113327026,
+      "margin": 0.9137621549889445,
+      "visible_fraction": 0.6453110532407408,
+      "inliers": 1030,
+      "median_reprojection_error": 0.2032686322927475
+    },
+    {
+      "image": "document",
+      "case": "crop_center",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.36805260181427,
+      "margin": 0.3421157952398062,
+      "visible_fraction": 0.14955729166666668,
+      "inliers": 297,
+      "median_reprojection_error": 0.23310557007789612
+    },
+    {
+      "image": "document",
+      "case": "crop_corner",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5083452463150024,
+      "margin": 0.4928472777828574,
+      "visible_fraction": 0.11268229166666667,
+      "inliers": 258,
+      "median_reprojection_error": 0.17477089166641235
+    },
+    {
+      "image": "document",
+      "case": "crop_small",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5383197665214539,
+      "margin": 0.49007297679781914,
+      "visible_fraction": 0.039561631944444446,
+      "inliers": 49,
+      "median_reprojection_error": 0.3054082989692688
+    },
+    {
+      "image": "document",
+      "case": "mild_full",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4537559449672699,
+      "margin": 0.44106590654700994,
+      "visible_fraction": 0.5046238425925926,
+      "inliers": 777,
+      "median_reprojection_error": 0.2972669005393982
+    },
+    {
+      "image": "document",
+      "case": "mild_full",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.49062877893447876,
+      "margin": 0.4807384451851249,
+      "visible_fraction": 0.4634592013888889,
+      "inliers": 769,
+      "median_reprojection_error": 0.28774595260620117
+    },
+    {
+      "image": "document",
+      "case": "medium_full",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.3783932030200958,
+      "margin": 0.36465044412761927,
+      "visible_fraction": 0.5167418981481482,
+      "inliers": 492,
+      "median_reprojection_error": 0.48004475235939026
+    },
+    {
+      "image": "document",
+      "case": "medium_full",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.36654603481292725,
+      "margin": 0.356173743493855,
+      "visible_fraction": 0.5960271990740741,
+      "inliers": 533,
+      "median_reprojection_error": 0.45353612303733826
+    },
+    {
+      "image": "document",
+      "case": "medium_crop_center",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.19621843099594116,
+      "margin": 0.17381398379802704,
+      "visible_fraction": 0.144296875,
+      "inliers": 185,
+      "median_reprojection_error": 0.45625409483909607
+    },
+    {
+      "image": "document",
+      "case": "medium_crop_center",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.11781369894742966,
+      "margin": 0.09581369534134865,
+      "visible_fraction": 0.14071903935185184,
+      "inliers": 156,
+      "median_reprojection_error": 0.4788168966770172
+    },
+    {
+      "image": "document",
+      "case": "medium_crop_corner",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.41621023416519165,
+      "margin": 0.39369585178792477,
+      "visible_fraction": 0.12785445601851853,
+      "inliers": 177,
+      "median_reprojection_error": 0.48582005500793457
+    },
+    {
+      "image": "document",
+      "case": "medium_crop_corner",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.37733951210975647,
+      "margin": 0.3534360062330961,
+      "visible_fraction": 0.11817418981481481,
+      "inliers": 174,
+      "median_reprojection_error": 0.43429431319236755
+    },
+    {
+      "image": "document",
+      "case": "strong_full",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.3000798523426056,
+      "margin": 0.28654960077255964,
+      "visible_fraction": 0.45202980324074077,
+      "inliers": 304,
+      "median_reprojection_error": 0.53973388671875
+    },
+    {
+      "image": "document",
+      "case": "strong_full",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.2339891493320465,
+      "margin": 0.22346977051347494,
+      "visible_fraction": 0.44916377314814815,
+      "inliers": 193,
+      "median_reprojection_error": 0.5310354232788086
+    },
+    {
+      "image": "document",
+      "case": "strong_crop",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.22130835056304932,
+      "margin": 0.20476567931473255,
+      "visible_fraction": 0.13790219907407408,
+      "inliers": 100,
+      "median_reprojection_error": 0.5491727590560913
+    },
+    {
+      "image": "document",
+      "case": "strong_crop",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.17855720221996307,
+      "margin": 0.14873814955353737,
+      "visible_fraction": 0.1325882523148148,
+      "inliers": 78,
+      "median_reprojection_error": 0.7237707376480103
+    },
+    {
+      "image": "document",
+      "case": "medium_manual_corners",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.33181703090667725,
+      "margin": 0.32260698452591896,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "document",
+      "case": "medium_manual_corners",
+      "expected_id": "source-012",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-012",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.4519396722316742,
+      "margin": 0.443846239708364,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "document",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.011463486589491367,
+      "margin": 0.00409270916134119,
+      "visible_fraction": 0.7066001157407408,
+      "inliers": 1709,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "document",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.010800555348396301,
+      "margin": 0.0008477382361888885,
+      "visible_fraction": 0.486646412037037,
+      "inliers": 463,
+      "median_reprojection_error": 0.44017916917800903
+    },
+    {
+      "image": "document",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.008922738954424858,
+      "margin": 0.0019891271367669106,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "document",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.010370306670665741,
+      "margin": 0.0007271813228726387,
+      "visible_fraction": 0.4620355902777778,
+      "inliers": 301,
+      "median_reprojection_error": 0.6529679298400879
+    },
+    {
+      "image": "document",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.012197950854897499,
+      "margin": 0.002467202953994274,
+      "visible_fraction": 0.47101417824074077,
+      "inliers": 556,
+      "median_reprojection_error": 0.46093201637268066
+    },
+    {
+      "image": "document",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.009089128114283085,
+      "margin": 0.0008469438180327415,
+      "visible_fraction": 0.47101417824074077,
+      "inliers": 556,
+      "median_reprojection_error": 0.46093201637268066
+    },
+    {
+      "image": "document",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "night",
+      "case": "raw",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9928430318832397,
+      "margin": 0.9826836343854666,
+      "visible_fraction": 0.9324276620370371,
+      "inliers": 317,
+      "median_reprojection_error": 0.19556251168251038
+    },
+    {
+      "image": "night",
+      "case": "crop_center",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.7780954241752625,
+      "margin": 0.7547684013843536,
+      "visible_fraction": 0.15907841435185185,
+      "inliers": 53,
+      "median_reprojection_error": 0.28024929761886597
+    },
+    {
+      "image": "night",
+      "case": "crop_corner",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.7170773148536682,
+      "margin": 0.681756604462862,
+      "visible_fraction": 0.1120240162037037,
+      "inliers": 34,
+      "median_reprojection_error": 0.7049969434738159
+    },
+    {
+      "image": "night",
+      "case": "crop_small",
+      "expected_id": "source-019",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "night",
+      "case": "mild_full",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9032763242721558,
+      "margin": 0.8953177323564887,
+      "visible_fraction": 0.8980251736111111,
+      "inliers": 182,
+      "median_reprojection_error": 0.6844273805618286
+    },
+    {
+      "image": "night",
+      "case": "mild_full",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9105737209320068,
+      "margin": 0.9037492135539651,
+      "visible_fraction": 0.903074363425926,
+      "inliers": 187,
+      "median_reprojection_error": 0.6971127986907959
+    },
+    {
+      "image": "night",
+      "case": "medium_full",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6591195464134216,
+      "margin": 0.6513653094880283,
+      "visible_fraction": 0.8843446180555555,
+      "inliers": 157,
+      "median_reprojection_error": 0.6939913630485535
+    },
+    {
+      "image": "night",
+      "case": "medium_full",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6251734495162964,
+      "margin": 0.6182450074702501,
+      "visible_fraction": 0.891484375,
+      "inliers": 133,
+      "median_reprojection_error": 0.7384552359580994
+    },
+    {
+      "image": "night",
+      "case": "medium_crop_center",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5833982229232788,
+      "margin": 0.5600442849099636,
+      "visible_fraction": 0.13665364583333334,
+      "inliers": 32,
+      "median_reprojection_error": 0.7371413111686707
+    },
+    {
+      "image": "night",
+      "case": "medium_crop_center",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5202054977416992,
+      "margin": 0.5044147297739983,
+      "visible_fraction": 0.1494603587962963,
+      "inliers": 36,
+      "median_reprojection_error": 0.5695583820343018
+    },
+    {
+      "image": "night",
+      "case": "medium_crop_corner",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.46963220834732056,
+      "margin": 0.4394991621375084,
+      "visible_fraction": 0.11337239583333333,
+      "inliers": 14,
+      "median_reprojection_error": 1.1153186559677124
+    },
+    {
+      "image": "night",
+      "case": "medium_crop_corner",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.57498699426651,
+      "margin": 0.551980409771204,
+      "visible_fraction": 0.132265625,
+      "inliers": 24,
+      "median_reprojection_error": 1.397721529006958
+    },
+    {
+      "image": "night",
+      "case": "strong_full",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.25356683135032654,
+      "margin": 0.2422991432249546,
+      "visible_fraction": 0.7325998263888889,
+      "inliers": 75,
+      "median_reprojection_error": 0.8837723731994629
+    },
+    {
+      "image": "night",
+      "case": "strong_full",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.2972738444805145,
+      "margin": 0.28747028205543756,
+      "visible_fraction": 0.850859375,
+      "inliers": 92,
+      "median_reprojection_error": 0.8866008520126343
+    },
+    {
+      "image": "night",
+      "case": "strong_crop",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.2589787244796753,
+      "margin": 0.24094822816550732,
+      "visible_fraction": 0.10810619212962963,
+      "inliers": 20,
+      "median_reprojection_error": 1.5600035190582275
+    },
+    {
+      "image": "night",
+      "case": "strong_crop",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.25959622859954834,
+      "margin": 0.2441579783335328,
+      "visible_fraction": 0.13452112268518518,
+      "inliers": 16,
+      "median_reprojection_error": 1.282499074935913
+    },
+    {
+      "image": "night",
+      "case": "medium_manual_corners",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.6217687726020813,
+      "margin": 0.6133474111557007,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "night",
+      "case": "medium_manual_corners",
+      "expected_id": "source-019",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-019",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.6304516196250916,
+      "margin": 0.6229484546929598,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "night",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.004050731658935547,
+      "margin": 0.001081868540495634,
+      "visible_fraction": 0.9386168981481482,
+      "inliers": 773,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "night",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.010524524375796318,
+      "margin": 0.00174628384411335,
+      "visible_fraction": 0.9031235532407408,
+      "inliers": 140,
+      "median_reprojection_error": 0.52899169921875
+    },
+    {
+      "image": "night",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.00862246286123991,
+      "margin": 0.0005517508834600449,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "night",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.00648338720202446,
+      "margin": 0.0020356583409011364,
+      "visible_fraction": 0.8686631944444444,
+      "inliers": 97,
+      "median_reprojection_error": 0.8753754496574402
+    },
+    {
+      "image": "night",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.008966207504272461,
+      "margin": 0.0003917161375284195,
+      "visible_fraction": 0.8941536458333333,
+      "inliers": 134,
+      "median_reprojection_error": 0.7094029188156128
+    },
+    {
+      "image": "night",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.0075718704611063,
+      "margin": 0.0015451982617378235,
+      "visible_fraction": 0.8941536458333333,
+      "inliers": 134,
+      "median_reprojection_error": 0.7094029188156128
+    },
+    {
+      "image": "night",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "color",
+      "case": "raw",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9938319325447083,
+      "margin": 0.9781716503202915,
+      "visible_fraction": 0.9132696759259259,
+      "inliers": 304,
+      "median_reprojection_error": 0.21197256445884705
+    },
+    {
+      "image": "color",
+      "case": "crop_center",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.8155108690261841,
+      "margin": 0.7850628793239594,
+      "visible_fraction": 0.15355613425925926,
+      "inliers": 58,
+      "median_reprojection_error": 0.5061457753181458
+    },
+    {
+      "image": "color",
+      "case": "crop_corner",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.7720717191696167,
+      "margin": 0.7435320354998112,
+      "visible_fraction": 0.08672743055555555,
+      "inliers": 14,
+      "median_reprojection_error": 0.3240884244441986
+    },
+    {
+      "image": "color",
+      "case": "crop_small",
+      "expected_id": "source-026",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "color",
+      "case": "mild_full",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9202301502227783,
+      "margin": 0.9042977765202522,
+      "visible_fraction": 0.8900925925925925,
+      "inliers": 163,
+      "median_reprojection_error": 0.5671933889389038
+    },
+    {
+      "image": "color",
+      "case": "mild_full",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9239271283149719,
+      "margin": 0.9077458567917347,
+      "visible_fraction": 0.8848206018518519,
+      "inliers": 185,
+      "median_reprojection_error": 0.6363111734390259
+    },
+    {
+      "image": "color",
+      "case": "medium_full",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.675676167011261,
+      "margin": 0.665147989988327,
+      "visible_fraction": 0.8686371527777778,
+      "inliers": 147,
+      "median_reprojection_error": 0.7841479182243347
+    },
+    {
+      "image": "color",
+      "case": "medium_full",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6575037837028503,
+      "margin": 0.6418933728709817,
+      "visible_fraction": 0.8363440393518519,
+      "inliers": 110,
+      "median_reprojection_error": 0.7156261801719666
+    },
+    {
+      "image": "color",
+      "case": "medium_crop_center",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6404104232788086,
+      "margin": 0.6031114161014557,
+      "visible_fraction": 0.1518041087962963,
+      "inliers": 29,
+      "median_reprojection_error": 0.6730910539627075
+    },
+    {
+      "image": "color",
+      "case": "medium_crop_center",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6277679204940796,
+      "margin": 0.6010197345167398,
+      "visible_fraction": 0.12118923611111111,
+      "inliers": 28,
+      "median_reprojection_error": 0.604066789150238
+    },
+    {
+      "image": "color",
+      "case": "medium_crop_corner",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5539836883544922,
+      "margin": 0.5300297904759645,
+      "visible_fraction": 0.09309751157407407,
+      "inliers": 13,
+      "median_reprojection_error": 1.2445974349975586
+    },
+    {
+      "image": "color",
+      "case": "medium_crop_corner",
+      "expected_id": "source-026",
+      "outcome": "rejected",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "color",
+      "case": "strong_full",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.36900511384010315,
+      "margin": 0.35842748172581196,
+      "visible_fraction": 0.7966767939814815,
+      "inliers": 92,
+      "median_reprojection_error": 0.9325919151306152
+    },
+    {
+      "image": "color",
+      "case": "strong_full",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.3044810891151428,
+      "margin": 0.2951374761760235,
+      "visible_fraction": 0.807220775462963,
+      "inliers": 89,
+      "median_reprojection_error": 1.1738611459732056
+    },
+    {
+      "image": "color",
+      "case": "strong_crop",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.3229690194129944,
+      "margin": 0.2991841286420822,
+      "visible_fraction": 0.121328125,
+      "inliers": 19,
+      "median_reprojection_error": 0.9484413862228394
+    },
+    {
+      "image": "color",
+      "case": "strong_crop",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.37652963399887085,
+      "margin": 0.3474108371883631,
+      "visible_fraction": 0.13599537037037038,
+      "inliers": 21,
+      "median_reprojection_error": 0.6501182317733765
+    },
+    {
+      "image": "color",
+      "case": "medium_manual_corners",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.7827962040901184,
+      "margin": 0.7685008738189936,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "color",
+      "case": "medium_manual_corners",
+      "expected_id": "source-026",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-026",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.7103601098060608,
+      "margin": 0.7000155933201313,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "color",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.011759800836443901,
+      "margin": 0.0034204479306936264,
+      "visible_fraction": 0.9216145833333333,
+      "inliers": 762,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "color",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.0062556485645473,
+      "margin": 0.0002955440431833267,
+      "visible_fraction": 0.8667259837962963,
+      "inliers": 168,
+      "median_reprojection_error": 0.44346538186073303
+    },
+    {
+      "image": "color",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.005959188099950552,
+      "margin": 0.0012160716578364372,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "color",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.008267508819699287,
+      "margin": 0.0009165960364043713,
+      "visible_fraction": 0.8281495949074074,
+      "inliers": 103,
+      "median_reprojection_error": 0.7773140072822571
+    },
+    {
+      "image": "color",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.011139282956719398,
+      "margin": 0.0010662144050002098,
+      "visible_fraction": 0.8829383680555556,
+      "inliers": 137,
+      "median_reprojection_error": 0.7521033883094788
+    },
+    {
+      "image": "color",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.011750280857086182,
+      "margin": 0.0016079945489764214,
+      "visible_fraction": 0.8829383680555556,
+      "inliers": 137,
+      "median_reprojection_error": 0.7521033883094788
+    },
+    {
+      "image": "color",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "map",
+      "case": "raw",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9932145476341248,
+      "margin": 0.9808449260890484,
+      "visible_fraction": 0.9393431712962963,
+      "inliers": 329,
+      "median_reprojection_error": 0.21991369128227234
+    },
+    {
+      "image": "map",
+      "case": "crop_center",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.8931218385696411,
+      "margin": 0.8659590892493725,
+      "visible_fraction": 0.1493504050925926,
+      "inliers": 49,
+      "median_reprojection_error": 0.4689015746116638
+    },
+    {
+      "image": "map",
+      "case": "crop_corner",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.7017408013343811,
+      "margin": 0.6728827450424433,
+      "visible_fraction": 0.11183449074074074,
+      "inliers": 55,
+      "median_reprojection_error": 0.5091615319252014
+    },
+    {
+      "image": "map",
+      "case": "crop_small",
+      "expected_id": "source-001",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few usable reference pixels",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.02426215277777778,
+      "inliers": 12,
+      "median_reprojection_error": 0.3929767310619354
+    },
+    {
+      "image": "map",
+      "case": "mild_full",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9270378351211548,
+      "margin": 0.9163054870441556,
+      "visible_fraction": 0.9032928240740741,
+      "inliers": 190,
+      "median_reprojection_error": 0.6002930402755737
+    },
+    {
+      "image": "map",
+      "case": "mild_full",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9178047776222229,
+      "margin": 0.9053361117839813,
+      "visible_fraction": 0.9177329282407407,
+      "inliers": 184,
+      "median_reprojection_error": 0.5846077799797058
+    },
+    {
+      "image": "map",
+      "case": "medium_full",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.7560310363769531,
+      "margin": 0.7475795922800899,
+      "visible_fraction": 0.8295862268518519,
+      "inliers": 174,
+      "median_reprojection_error": 0.6146055459976196
+    },
+    {
+      "image": "map",
+      "case": "medium_full",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.8076597452163696,
+      "margin": 0.7928858073428273,
+      "visible_fraction": 0.866947337962963,
+      "inliers": 162,
+      "median_reprojection_error": 0.6317476034164429
+    },
+    {
+      "image": "map",
+      "case": "medium_crop_center",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6941189169883728,
+      "margin": 0.6730157323181629,
+      "visible_fraction": 0.14150028935185185,
+      "inliers": 38,
+      "median_reprojection_error": 0.8675271272659302
+    },
+    {
+      "image": "map",
+      "case": "medium_crop_center",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6924632787704468,
+      "margin": 0.6674966271966696,
+      "visible_fraction": 0.12883680555555554,
+      "inliers": 26,
+      "median_reprojection_error": 1.1487431526184082
+    },
+    {
+      "image": "map",
+      "case": "medium_crop_corner",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6719194054603577,
+      "margin": 0.6389261409640312,
+      "visible_fraction": 0.12665509259259258,
+      "inliers": 50,
+      "median_reprojection_error": 0.9281607270240784
+    },
+    {
+      "image": "map",
+      "case": "medium_crop_corner",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.598248302936554,
+      "margin": 0.5795287024229765,
+      "visible_fraction": 0.13003472222222223,
+      "inliers": 37,
+      "median_reprojection_error": 1.1747170686721802
+    },
+    {
+      "image": "map",
+      "case": "strong_full",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4240538775920868,
+      "margin": 0.4162212982773781,
+      "visible_fraction": 0.7870370370370371,
+      "inliers": 131,
+      "median_reprojection_error": 0.7623906135559082
+    },
+    {
+      "image": "map",
+      "case": "strong_full",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4569754898548126,
+      "margin": 0.44460129365324974,
+      "visible_fraction": 0.7496238425925926,
+      "inliers": 124,
+      "median_reprojection_error": 0.8698961734771729
+    },
+    {
+      "image": "map",
+      "case": "strong_crop",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4161095917224884,
+      "margin": 0.3956651892513037,
+      "visible_fraction": 0.08531105324074074,
+      "inliers": 15,
+      "median_reprojection_error": 0.8530386090278625
+    },
+    {
+      "image": "map",
+      "case": "strong_crop",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.37138059735298157,
+      "margin": 0.3560345880687237,
+      "visible_fraction": 0.1213353587962963,
+      "inliers": 18,
+      "median_reprojection_error": 0.8472599387168884
+    },
+    {
+      "image": "map",
+      "case": "medium_manual_corners",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.8025572299957275,
+      "margin": 0.790577843785286,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "map",
+      "case": "medium_manual_corners",
+      "expected_id": "source-001",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-001",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.7691894769668579,
+      "margin": 0.759905275888741,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "map",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.008426068350672722,
+      "margin": 0.0010993578471243382,
+      "visible_fraction": 0.9407262731481482,
+      "inliers": 957,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "map",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.004799436777830124,
+      "margin": 0.00038307299837470055,
+      "visible_fraction": 0.878951099537037,
+      "inliers": 199,
+      "median_reprojection_error": 0.6661384701728821
+    },
+    {
+      "image": "map",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.005484518129378557,
+      "margin": 0.000676899217069149,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "map",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.007521976251155138,
+      "margin": 0.0004927734844386578,
+      "visible_fraction": 0.776099537037037,
+      "inliers": 107,
+      "median_reprojection_error": 0.9751375913619995
+    },
+    {
+      "image": "map",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.010721821337938309,
+      "margin": 0.00016865786164999008,
+      "visible_fraction": 0.8353486689814815,
+      "inliers": 152,
+      "median_reprojection_error": 0.7092956304550171
+    },
+    {
+      "image": "map",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.011083688586950302,
+      "margin": 0.0015277378261089325,
+      "visible_fraction": 0.8353486689814815,
+      "inliers": 152,
+      "median_reprojection_error": 0.7092956304550171
+    },
+    {
+      "image": "chart",
+      "case": "raw",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9146623611450195,
+      "margin": 0.9011663561686873,
+      "visible_fraction": 0.7516362847222222,
+      "inliers": 338,
+      "median_reprojection_error": 0.07027624547481537
+    },
+    {
+      "image": "chart",
+      "case": "crop_center",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5548993945121765,
+      "margin": 0.5418738909065723,
+      "visible_fraction": 0.1254296875,
+      "inliers": 43,
+      "median_reprojection_error": 0.08827055990695953
+    },
+    {
+      "image": "chart",
+      "case": "crop_corner",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5510558485984802,
+      "margin": 0.5274675991386175,
+      "visible_fraction": 0.11387876157407407,
+      "inliers": 136,
+      "median_reprojection_error": 0.06184982508420944
+    },
+    {
+      "image": "chart",
+      "case": "crop_small",
+      "expected_id": "source-008",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "matches are too concentrated",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "chart",
+      "case": "mild_full",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6755928993225098,
+      "margin": 0.6623640451580286,
+      "visible_fraction": 0.7310575810185185,
+      "inliers": 181,
+      "median_reprojection_error": 0.2021666318178177
+    },
+    {
+      "image": "chart",
+      "case": "mild_full",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.6017780900001526,
+      "margin": 0.5931488145142794,
+      "visible_fraction": 0.7285546875,
+      "inliers": 172,
+      "median_reprojection_error": 0.26283785700798035
+    },
+    {
+      "image": "chart",
+      "case": "medium_full",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.40861275792121887,
+      "margin": 0.39983935467898846,
+      "visible_fraction": 0.6991493055555555,
+      "inliers": 112,
+      "median_reprojection_error": 0.40943291783332825
+    },
+    {
+      "image": "chart",
+      "case": "medium_full",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.458051472902298,
+      "margin": 0.4483128497377038,
+      "visible_fraction": 0.7062731481481481,
+      "inliers": 109,
+      "median_reprojection_error": 0.3951408565044403
+    },
+    {
+      "image": "chart",
+      "case": "medium_crop_center",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.20136038959026337,
+      "margin": 0.18818570394068956,
+      "visible_fraction": 0.13578703703703704,
+      "inliers": 16,
+      "median_reprojection_error": 0.5238372087478638
+    },
+    {
+      "image": "chart",
+      "case": "medium_crop_center",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.1273142397403717,
+      "margin": 0.10764767788350582,
+      "visible_fraction": 0.12788194444444445,
+      "inliers": 21,
+      "median_reprojection_error": 0.2876603603363037
+    },
+    {
+      "image": "chart",
+      "case": "medium_crop_corner",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.4180707633495331,
+      "margin": 0.38642147183418274,
+      "visible_fraction": 0.1256105324074074,
+      "inliers": 64,
+      "median_reprojection_error": 0.2422790378332138
+    },
+    {
+      "image": "chart",
+      "case": "medium_crop_corner",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.43911290168762207,
+      "margin": 0.415304321795702,
+      "visible_fraction": 0.14418981481481483,
+      "inliers": 63,
+      "median_reprojection_error": 0.4324788749217987
+    },
+    {
+      "image": "chart",
+      "case": "strong_full",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.2668915390968323,
+      "margin": 0.25975335156545043,
+      "visible_fraction": 0.707019675925926,
+      "inliers": 104,
+      "median_reprojection_error": 0.37575671076774597
+    },
+    {
+      "image": "chart",
+      "case": "strong_full",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.22686178982257843,
+      "margin": 0.2138092890381813,
+      "visible_fraction": 0.6730483217592592,
+      "inliers": 106,
+      "median_reprojection_error": 0.3328659236431122
+    },
+    {
+      "image": "chart",
+      "case": "strong_crop",
+      "expected_id": "source-008",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "chart",
+      "case": "strong_crop",
+      "expected_id": "source-008",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "chart",
+      "case": "medium_manual_corners",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.5246298313140869,
+      "margin": 0.5126705029979348,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "chart",
+      "case": "medium_manual_corners",
+      "expected_id": "source-008",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-008",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.35283541679382324,
+      "margin": 0.33982683811336756,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "chart",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.007575402967631817,
+      "margin": 0.00258481502532959,
+      "visible_fraction": 0.7533883101851852,
+      "inliers": 503,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "chart",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.011308238841593266,
+      "margin": 0.0033793672919273376,
+      "visible_fraction": 0.7199117476851852,
+      "inliers": 129,
+      "median_reprojection_error": 0.3876116871833801
+    },
+    {
+      "image": "chart",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.011510410346090794,
+      "margin": 0.0024487776681780815,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "chart",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.01171250082552433,
+      "margin": 0.003748473711311817,
+      "visible_fraction": 0.7127980324074074,
+      "inliers": 88,
+      "median_reprojection_error": 0.6351028084754944
+    },
+    {
+      "image": "chart",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.013712097890675068,
+      "margin": 0.004713976755738258,
+      "visible_fraction": 0.7241840277777778,
+      "inliers": 133,
+      "median_reprojection_error": 0.283255398273468
+    },
+    {
+      "image": "chart",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.015431405045092106,
+      "margin": 0.0067478083074092865,
+      "visible_fraction": 0.7241840277777778,
+      "inliers": 133,
+      "median_reprojection_error": 0.283255398273468
+    },
+    {
+      "image": "chart",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "raw",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9961903095245361,
+      "margin": 0.9785519875586033,
+      "visible_fraction": 0.19875,
+      "inliers": 66,
+      "median_reprojection_error": 0.05417837202548981
+    },
+    {
+      "image": "sparse",
+      "case": "crop_center",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "matches are too concentrated",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "crop_corner",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "homography does not have enough inliers",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "crop_small",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "matches are too concentrated",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "mild_full",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9105467200279236,
+      "margin": 0.8906983230262995,
+      "visible_fraction": 0.1750737847222222,
+      "inliers": 35,
+      "median_reprojection_error": 0.2207641750574112
+    },
+    {
+      "image": "sparse",
+      "case": "mild_full",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.9097836017608643,
+      "margin": 0.8906846549361944,
+      "visible_fraction": 0.1891015625,
+      "inliers": 31,
+      "median_reprojection_error": 0.22175630927085876
+    },
+    {
+      "image": "sparse",
+      "case": "medium_full",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5762423872947693,
+      "margin": 0.5571006406098604,
+      "visible_fraction": 0.17694589120370371,
+      "inliers": 19,
+      "median_reprojection_error": 0.3064228892326355
+    },
+    {
+      "image": "sparse",
+      "case": "medium_full",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "features",
+      "best_score": 0.5578444004058838,
+      "margin": 0.5187003910541534,
+      "visible_fraction": 0.0972800925925926,
+      "inliers": 24,
+      "median_reprojection_error": 0.30183255672454834
+    },
+    {
+      "image": "sparse",
+      "case": "medium_crop_center",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "medium_crop_center",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "medium_crop_corner",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "medium_crop_corner",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "strong_full",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "strong_full",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "strong_crop",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "strong_crop",
+      "expected_id": "source-015",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "medium_manual_corners",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.6674690842628479,
+      "margin": 0.6589498147368431,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "medium_manual_corners",
+      "expected_id": "source-015",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-015",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.7609366774559021,
+      "margin": 0.752724134363234,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.01898653618991375,
+      "margin": 0.006077169440686703,
+      "visible_fraction": 0.20622251157407406,
+      "inliers": 87,
+      "median_reprojection_error": 0.0
+    },
+    {
+      "image": "sparse",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.028801677748560905,
+      "margin": 0.009321512654423714,
+      "visible_fraction": 0.10113859953703704,
+      "inliers": 23,
+      "median_reprojection_error": 0.2615800201892853
+    },
+    {
+      "image": "sparse",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.0072823683731257915,
+      "margin": 0.002576415427029133,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "sparse",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.025665882974863052,
+      "margin": 0.0023643430322408676,
+      "visible_fraction": 0.17039496527777778,
+      "inliers": 21,
+      "median_reprojection_error": 0.2460022270679474
+    },
+    {
+      "image": "sparse",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "features",
+      "best_score": 0.021060174331068993,
+      "margin": 0.006652013398706913,
+      "visible_fraction": 0.17039496527777778,
+      "inliers": 21,
+      "median_reprojection_error": 0.2460022270679474
+    },
+    {
+      "image": "sparse",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "raw",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "crop_center",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        325,
+        430
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "crop_corner",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        290,
+        350
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "crop_small",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        180,
+        210
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "mild_full",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "mild_full",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_full",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_full",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_crop_center",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_crop_center",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        243,
+        322
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_crop_corner",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_crop_corner",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        234,
+        288
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "strong_full",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "strong_full",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "strong_crop",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "strong_crop",
+      "expected_id": "source-022",
+      "outcome": "rejected",
+      "photo_shape": [
+        184,
+        227
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_manual_corners",
+      "expected_id": "source-022",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-022",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.7739211320877075,
+      "margin": 0.7630644189193845,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "medium_manual_corners",
+      "expected_id": "source-022",
+      "outcome": "correct",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "identified",
+      "source_id": "source-022",
+      "reason": "",
+      "registration": "corners",
+      "best_score": 0.7919616103172302,
+      "margin": 0.779221816919744,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_unmarked_raw",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        720,
+        960
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_unmarked_medium",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_unmarked_medium_corners",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "watermark correlation below threshold",
+      "registration": "corners",
+      "best_score": 0.005109287798404694,
+      "margin": 0.002012454904615879,
+      "visible_fraction": 0.9425,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_unmarked_strong",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_wrong_key",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_missing_id",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few repeatable image features",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    },
+    {
+      "image": "flat",
+      "case": "negative_wrong_reference",
+      "expected_id": null,
+      "outcome": "rejected",
+      "photo_shape": [
+        930,
+        1140
+      ],
+      "status": "rejected",
+      "source_id": null,
+      "reason": "too few mutual feature matches",
+      "registration": "features",
+      "best_score": null,
+      "margin": null,
+      "visible_fraction": 0.0,
+      "inliers": 0,
+      "median_reprojection_error": null
+    }
+  ]
+}
