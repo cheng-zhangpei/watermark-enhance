@@ -1,8 +1,87 @@
-# 局部拍屏隐式图片水印原型
+# watermark-enhance
+
+用 CLI 控制三个本机水印服务。Go 主程序 `wmctl start` 启动三个独立的 Go 常驻进程。只有图片 CLI 和图片算法使用 Python。图片服务处理请求时按需启动 Python 算法子进程，文件和流转服务可独立于 Python 运行。
+
+| CLI | 语言 | 当前状态 |
+| --- | --- | --- |
+| `wmctl` | Go | 启动、查询和停止全部或单个服务 |
+| `wm-image` | Python | 调用 Go 图片服务，接入下方的参考图辅助算法 |
+| `wm-file` | Go | 写入和核验文件来源编号 |
+| `wm-flow` | Go | 每次发放追加记录，可从收到的副本核验链路 |
+| `wm-crypto` | Go | 对短水印载荷加密和解密，兼容已有 `wm1.` 令牌 |
+
+与操作系统交互的代码集中在 Go 的 `internal/platform`，现在负责进程分离和文件锁。专用内核驱动的接口待定。
+
+## 在麒麟 Linux 上运行
+
+文件、流转和总控需要 Go 1.25 以上，运行时无需 Python。以下是在银河麒麟 V10 SP1 环境下的命令。若 `go` 未加入 `PATH`，先运行 `export PATH="/usr/local/go/bin:$PATH"`。
+
+```bash
+go build -o bin/ ./cmd/...
+export PATH="$PWD/bin:$PATH"
+go test ./...
+bash scripts/smoke-linux.sh
+```
+
+冒烟测试使用临时目录和密钥，验证原文件核验、二次传输、分支和进程退出。要保留水印副本供后续核验，使用受控保存的同一组密钥。下面的 `keygen` 只用于首次创建演示密钥。
+
+```bash
+export WATERMARK_CRYPTO_KEY="$(wm-crypto keygen)"
+wmctl start file
+wmctl start flow
+
+printf '文件水印示例\n' > original.txt
+wm-file embed --id delivery-001 original.txt issued.txt
+wm-flow embed --from A --to B issued.txt delivered-B.txt
+wm-flow embed --from B --to C delivered-B.txt delivered-C.txt
+wm-file extract delivered-C.txt
+wm-flow extract delivered-C.txt
+wmctl stop
+```
+
+`wm-file extract` 核验来源编号。`wm-flow extract` 返回追踪编号和从第一跳到当前副本的节点、时间及事件编号。第一跳没有来源标记时需提供 `--id`，后续的 `--from` 需与上一跳接收方一致。B 也可以从 `delivered-B.txt` 另发给 D，两份副本各记录自己的分支。每份副本最多记录 32 跳，还受格式容量限制。提取退出码 0 表示核验通过，1 表示没有标记，2 表示输入、密钥、完整性或运行错误。
+
+| 格式 | 标记位置 |
+| --- | --- |
+| PDF | 文档信息字典的自定义属性。已识别为签名或仅追加的 PDF 拒绝写入。 |
+| DOCX、PPTX、XLSX | 保留内部文档内容，在 ZIP 包注释中保存标记。 |
+| UTF-8 TXT | 在原始正文后追加不占显示宽度的 Unicode 标记。 |
+| PNG、JPEG | 写入图片容器扩展字段，像素和原始图像压缩数据保持原样。 |
+
+这些是**原文件标记**。另存、重压缩、过滤文本及截图可能移除标记。工具核验的是加密标记和当前副本携带的链路，无法证明文件正文从未被修改、节点名称对应真实身份、链路没有退回到一个旧的有效副本，或记录工具之外的转发。它也没有维护可集中查询的全局流转账本。Office 97–2003 二进制格式不在本轮范围内。
+
+### 麒麟文件回归结果
+
+2026-12-02 在银河麒麟桌面 V10 SP1、x86_64 上执行 33 组测试。每种格式使用一份专门生成的样本，Office 对照为 ZIP 重新打包，没有用 WPS 或 Microsoft Office 另存。
+
+| 测试 | 麒麟实测 |
+| --- | --- |
+| 发放编号、A→B→C/D 两条分支、正文或像素检查 | 7 种格式均通过。PDF 用 Poppler 比较正文，Office 比较 ZIP 内各条目，PNG/JPEG 比较解码后的像素。 |
+| 逐字节复制 | 7/7 仍可查来源和流转。 |
+| 特定重写操作 | 7/7 丢失标记。操作分别是 Poppler 重新生成 PDF、移除 ZIP 注释的 Office 包重建、过滤 TXT 格式字符、ImageMagick 去掉元数据后重新保存 PNG/JPEG。 |
+| 异常输入 | 错误密钥、发送方接不上、覆盖原件均被拒绝。TXT 样本的流转令牌篡改和调换顺序也被拒绝。 |
+| 已知边界 | TXT 样本只保留一段有效旧链时仍可核验；测试中将完整标记移到另一份 TXT 正文后，链路仍能读出。系统未做正文绑定或防回滚。 |
+| 链路容量 | 短编号 TXT 实测核验 32 跳，第 33 跳被拒绝。 |
+
+复测脚本只使用合成文件和临时运行目录。Python 仅用于测试编排和制作样本，Go 服务运行时仍无需 Python。脚本还需要 Poppler 的 `pdftotext`、`pdftocairo` 和 ImageMagick 的 `convert`。
+
+```bash
+go build -o bin/ ./cmd/...
+mkdir -p tmp
+python3 scripts/test-carriers-linux.py --output tmp/carrier-test-results.json
+```
+
+`wm-crypto encrypt` 和 `wm-crypto decrypt` 通过标准输入和标准输出处理短载荷，并支持 `--context generic|image|file|flow`。加解密必须使用同一密钥和上下文。密文使用 Go 标准库的 AES-GCM 校验完整性。
+
+服务在启动时继承环境变量。修改密钥后需重启服务。服务通过本机回环和独立访问令牌通信，默认在 `~/.watermark-enhance/run` 存放连接信息和日志。可通过 `WATERMARK_RUNTIME_DIR` 指定同一用户私有的目录。`wmctl` 和 `wm-crypto` 应在同一目录，或用 `WATERMARK_CRYPTO_CLI` 指定加解密程序。输出副本须使用新路径，保留原件。
+
+## 局部拍屏隐式图片水印原型
+
+要使用图片常驻服务，先安装 Python 3.11 以上和图片依赖，再用 `WATERMARK_PYTHON` 指向已安装 `wm-image` 的解释器。`wm-image embed --protect-id` 返回的 `candidate` 需保存到候选文件，供 `wm-image extract --candidates` 还原编号。
 
 这个工具给静态图片嵌入低幅亮度水印，从照片或截图中判断它对应哪个发放编号。它独立于 IDV 和原有水印代码。输入是嵌入时使用的**无水印原图**、待识别图片、密钥，以及这一张原图曾发放的候选编号。程序在候选里查找完全匹配的编号，证据不足时拒识。目前需要原图和候选库，无法从一张未知照片中直接读出任意编号。
 
-## 运行
+### 直接运行图片原型
 
 使用 Python 3.11，在项目根目录执行。以下是 Windows PowerShell 示例。
 

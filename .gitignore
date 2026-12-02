@@ -4,3 +4,8 @@ __pycache__/
 venv/
 tmp/
 .env
+*.egg-info/
+build/
+dist/
+/bin/
+/vendor/
