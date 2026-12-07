@@ -1,6 +1,7 @@
 """Python CLI for the Go-managed image service."""
 
 import argparse
+from dataclasses import asdict
 import http.client
 import json
 import os
@@ -56,10 +57,21 @@ def image_main(argv=None):
     extract.add_argument("capture", type=absolute)
     extract.add_argument("--candidates", type=absolute, required=True)
     extract.add_argument("--corners", type=corners, help="four visible original-image corners as JSON")
+    desktop = subparsers.add_parser("desktop-extract", help="identify the X11 desktop watermark")
+    desktop.add_argument("capture", type=absolute)
+    desktop.add_argument("--candidates", dest="candidates_path", type=absolute, required=True)
+    desktop.add_argument("--reference", dest="reference_path", type=absolute, help="clean desktop screenshot for photo alignment")
+    desktop.add_argument("--size", help="desktop dimensions as WIDTHxHEIGHT")
+    desktop.add_argument("--corners", type=corners, help="four visible desktop corners as JSON, in TL/TR/BR/BL order")
     payload = vars(parser.parse_args(argv))
     action = payload.pop("action")
     try:
-        code, response = image_request(action, payload)
+        if action == "desktop-extract":
+            from watermark_enhance.desktop import extract as extract_desktop
+
+            code, response = 200, asdict(extract_desktop(**payload))
+        else:
+            code, response = image_request(action, payload)
     except (ValueError, OSError, TypeError, KeyError, http.client.HTTPException) as exc:
         print(json.dumps({"error": str(exc), "hint": "check wmctl status image"}), file=sys.stderr)
         return 2

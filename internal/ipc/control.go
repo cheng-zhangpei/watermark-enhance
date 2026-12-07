@@ -26,6 +26,12 @@ func Start(root, service string) (Health, error) {
 		if info.Implementation != "go" {
 			return Health{}, fmt.Errorf("%s is still running an older worker; use wmctl stop %s first", service, service)
 		}
+		if service == "image" && os.Getenv("WATERMARK_PAGE_REFERENCE") != "" && info.PageURL == "" {
+			return Health{}, fmt.Errorf("image worker started without a page; restart it to load the page configuration")
+		}
+		if service == "image" && os.Getenv("WATERMARK_DESKTOP_ID") != "" && info.Desktop != "active" {
+			return Health{}, fmt.Errorf("desktop watermark is inactive; restart the image worker to load the desktop configuration")
+		}
 		return info, nil
 	}
 	if err := os.MkdirAll(root, 0700); err != nil {
@@ -50,7 +56,11 @@ func Start(root, service string) (Health, error) {
 	}
 	finished := make(chan error, 1)
 	go func() { finished <- cmd.Wait() }()
-	deadline := time.Now().Add(8 * time.Second)
+	startupTimeout := 8 * time.Second
+	if service == "image" && (os.Getenv("WATERMARK_PAGE_REFERENCE") != "" || os.Getenv("WATERMARK_DESKTOP_ID") != "") {
+		startupTimeout = 30 * time.Second
+	}
+	deadline := time.Now().Add(startupTimeout)
 	var exitError error
 	for time.Now().Before(deadline) {
 		if info := Status(root, service); info.Status == "running" && info.Implementation == "go" {

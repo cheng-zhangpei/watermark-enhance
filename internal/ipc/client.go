@@ -36,6 +36,8 @@ type Health struct {
 	PID            int    `json:"pid,omitempty"`
 	Mode           string `json:"mode,omitempty"`
 	Implementation string `json:"implementation,omitempty"`
+	PageURL        string `json:"page_url,omitempty"`
+	Desktop        string `json:"desktop,omitempty"`
 	Error          string `json:"error,omitempty"`
 }
 

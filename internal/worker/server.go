@@ -49,15 +49,31 @@ func Run(root, service string) error {
 	shutdown := make(chan struct{})
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()
+	port := listener.Addr().(*net.TCPAddr).Port
+	var page *markedPage
+	var desktop *markedDesktop
+	if service == "image" {
+		page, err = preparePage(ctx, root, port)
+		if err != nil {
+			return fmt.Errorf("prepare watermarked page: %w", err)
+		}
+		if os.Getenv("WATERMARK_DESKTOP_ID") != "" {
+			desktop, err = startDesktop(ctx)
+			if err != nil {
+				return fmt.Errorf("start desktop watermark: %w", err)
+			}
+			defer desktop.stop()
+		}
+	}
 	server := &http.Server{
-		Handler:           routes(service, token, shutdown),
+		Handler:           routes(service, token, shutdown, page, desktop),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       5 * time.Second,
 		WriteTimeout:      120 * time.Second,
 		MaxHeaderBytes:    8 * 1024,
 	}
 	path := ipc.StatePath(root, service)
-	if err := saveState(path, ipc.State{Port: listener.Addr().(*net.TCPAddr).Port, Token: token}); err != nil {
+	if err := saveState(path, ipc.State{Port: port, Token: token}); err != nil {
 		return err
 	}
 	defer os.Remove(path)
@@ -71,6 +87,9 @@ func Run(root, service string) error {
 		return err
 	case <-shutdown:
 	case <-ctx.Done():
+	}
+	if desktop != nil {
+		desktop.stop()
 	}
 	// Let any active, bounded image job complete before removing the state.
 	drain, end := context.WithTimeout(context.Background(), 115*time.Second)
@@ -91,7 +110,7 @@ func saveState(path string, state ipc.State) error {
 	return os.Rename(file.Name(), path)
 }
 
-func routes(service, token string, shutdown chan struct{}) http.Handler {
+func routes(service, token string, shutdown chan struct{}, page *markedPage, desktop *markedDesktop) http.Handler {
 	mux := http.NewServeMux()
 	// Check methods explicitly so the local protocol works even when the
 	// service inherits GODEBUG=httpmuxgo121=1 from the host.
@@ -112,7 +131,17 @@ func routes(service, token string, shutdown chan struct{}) http.Handler {
 		mode = "prototype"
 	}
 	route(http.MethodGet, "/health", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, http.StatusOK, ipc.Health{Service: service, Status: "running", PID: os.Getpid(), Mode: mode, Implementation: "go"})
+		info := ipc.Health{Service: service, Status: "running", PID: os.Getpid(), Mode: mode, Implementation: "go"}
+		if page != nil {
+			info.PageURL = page.url
+		}
+		if desktop != nil {
+			info.Desktop = "inactive"
+			if desktop.active.Load() {
+				info.Desktop = "active"
+			}
+		}
+		writeJSON(w, http.StatusOK, info)
 	})
 	route(http.MethodPost, "/shutdown", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"status": "stopping"})
@@ -142,6 +171,10 @@ func routes(service, token string, shutdown chan struct{}) http.Handler {
 		writeJSON(w, status, result)
 	})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if page != nil && (r.URL.Path == page.path || r.URL.Path == page.path+"image.png") {
+			page.serve(w, r)
+			return
+		}
 		if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+token)) != 1 {
 			writeJSON(w, http.StatusUnauthorized, ipc.Failure{Code: "unauthorized", Error: "unauthorized"})
 			return

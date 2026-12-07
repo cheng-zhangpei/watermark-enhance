@@ -79,6 +79,29 @@ python3 scripts/test-carriers-linux.py --output tmp/carrier-test-results.json
 
 要使用图片常驻服务，先安装 Python 3.11 以上和图片依赖，再用 `WATERMARK_PYTHON` 指向已安装 `wm-image` 的解释器。`wm-image embed --protect-id` 返回的 `candidate` 需保存到候选文件，供 `wm-image extract --candidates` 还原编号。
 
+### Demo 1 演示范围
+
+Demo 1 保留当前参考图辅助算法。演示者用原始 PNG 嵌入追踪编号，再从同一张加码图的手机照片提取。核验时提供无水印原图、同一密钥和这一张图的候选编号，证据不足时程序返回拒识。演示画面选一张有纹理的图片和一张有文字的白底文档截图。图片采用强度 `3`，白底文档演示先用强度 `4`，提取的最低相关分数 `0.08` 和最低候选分差 `0.035` 保持固定。强度 `4` 只用于已验证案例的演示，白底视觉效果还需做盲评。
+
+先展示正面全图提取，再展示斜拍或只保留含文字区域的提取，最后移除候选里的正确编号，确认程序拒识。标题条可用于人工确认拍摄的版本，也可裁掉复验。正式读码使用画面像素。文件和流转水印的演示仍按前面的 `wm-file`、`wm-flow` 流程执行。
+
+设备实拍结果、不同强度的限制和拍摄说明见 [Demo 1 实拍记录](FIELD_TEST.md#demo-1-实拍记录)。已验证的范围来自两种内容；纯白局部、无原图提取和跨设备稳定性还未通过验收。
+
+### 普通页面接入
+
+给图片常驻服务提供一张受控页面使用的原图和候选编号后，Go 主程序启动时自动调用图片算法，页面直接使用嵌过水印的像素。页面有查看原始尺寸和保存当前图像的操作，用普通浏览器窗口打开并按常规方式关闭。`wmctl start` 会启动服务但不抢占桌面。启用这一页只需要在启动图片服务前设置以下参数。更换原图或编号后重启图片服务。
+
+```bash
+export WATERMARK_PYTHON="$PWD/.venv/bin/python"
+export IDV_PHOTO_WATERMARK_KEY="$(bin/wm-crypto keygen)"
+export WATERMARK_PAGE_REFERENCE="$PWD/original.png"
+export WATERMARK_PAGE_ID=demo-page-001
+bin/wmctl start
+xdg-open "$(bin/wmctl page)"
+```
+
+`wmctl page` 返回同机浏览器使用的临时地址，页面只读取这一张已嵌入的图片。取证时保留相同原图和密钥，把该编号写入候选文件后运行 `wm-image extract original.png screenshot.png --candidates candidates.txt`。要追踪保留的副本，请重用受控保存的密钥，不要每次启动都重新生成。
+
 这个工具给静态图片嵌入低幅亮度水印，从照片或截图中判断它对应哪个发放编号。它独立于 IDV 和原有水印代码。输入是嵌入时使用的**无水印原图**、待识别图片、密钥，以及这一张原图曾发放的候选编号。程序在候选里查找完全匹配的编号，证据不足时拒识。目前需要原图和候选库，无法从一张未知照片中直接读出任意编号。
 
 ### 直接运行图片原型
@@ -100,6 +123,32 @@ $env:IDV_PHOTO_WATERMARK_KEY = & $py -c "import secrets; print(secrets.token_hex
 提取默认用局部特征自动对齐，可以识别一部分看不见四角的样本。如果照片能看到原图的四角，而且内容太平滑无法自动配准，可额外传入 `--corners '[[118,122],[1022,94],[1045,740],[131,776]]'`，四点对应原图的左上、右上、右下、左下，坐标以待识别照片的像素为单位。相机照片中实际拍不到角点时无法使用此辅助方式。
 
 输出 JSON 中 `source_id` 为识别到的编号，`reason` 为拒识原因，`visible_fraction` 为对齐后参与检测的参考图占比。退出码 0 表示识别，1 表示拒识，2 表示输入或运行错误。相关分数是度量值，尚未校准为概率。
+
+## 麒麟 X11 桌面 Demo
+
+在开启合成的麒麟 X11 图形会话中，`wmctl start` 可以让图片服务在应用窗口和桌面上显示低幅度水印。透明层只输出水印像素，点击和键盘输入仍由原来的应用接收。桌面水印随图片服务启停，按显示分辨率重新生成。此 Demo 支持当前 X11 屏幕，Wayland 会话需要另行适配。
+
+先安装本项目的 Python 依赖。Go 构建还需要 C 编译器、`pkg-config` 和 X11、Xext、Xrender 的开发头文件，例如 Debian 系的 `libx11-dev`、`libxext-dev`、`libxrender-dev`。在该桌面用户的终端中运行：
+
+```bash
+CGO_ENABLED=1 go build -tags desktop_x11 -o bin/ ./cmd/...
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+export WATERMARK_DESKTOP_ID=kylin-desktop-demo-01
+# 默认强度为 1。可按显示效果调整 WATERMARK_DESKTOP_STRENGTH。
+# 从受控配置载入 IDV_PHOTO_WATERMARK_KEY，使用同一密钥做提取
+bin/wmctl start
+bin/wmctl status image
+```
+
+状态显示 `"desktop":"active"` 即已启动。`bin/wmctl stop image` 会移除水印层。已运行的图片服务需要重启才能启用水印或更换编号和强度。从 SSH 启动时需指定本用户当前图形会话的 `DISPLAY`，如环境所需，还要指定 `XAUTHORITY`。
+
+把候选编号写入文本文件，每行一项。使用保持像素尺寸、包含完整桌面的截图进行提取：
+
+```bash
+wm-image desktop-extract screenshot.png --candidates candidates.txt --size 1918x878
+```
+
+把尺寸换成截图当时的桌面像素尺寸。手机拍屏可提供同一桌面布局的干净截图，使用 `--reference clean.png` 自动找特征对齐。照片完整拍到桌面四角时，也可传入 `--size` 和 `--corners`，角点按左上、右上、右下、左下输入。普通截图无需干净参考图。当前桌面 Demo 的实拍验证与之前的单页面实拍分开记录。
 
 ## 算法
 

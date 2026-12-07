@@ -75,7 +75,7 @@ func handleImage(ctx context.Context, command ipc.Command) (int, any) {
 	return http.StatusOK, result
 }
 
-func runEngine(ctx context.Context, command ipc.Command) (map[string]any, error) {
+func imagePython() string {
 	python := os.Getenv("WATERMARK_PYTHON")
 	if python == "" {
 		python = "python3"
@@ -83,13 +83,17 @@ func runEngine(ctx context.Context, command ipc.Command) (map[string]any, error)
 			python = "python"
 		}
 	}
+	return python
+}
+
+func runEngine(ctx context.Context, command ipc.Command) (map[string]any, error) {
 	ctx, cancel := context.WithTimeout(ctx, 85*time.Second)
 	defer cancel()
 	body, err := json.Marshal(command)
 	if err != nil {
 		return nil, err
 	}
-	cmd := exec.CommandContext(ctx, python, "-P", "-m", "watermark_enhance.image_engine")
+	cmd := exec.CommandContext(ctx, imagePython(), "-P", "-m", "watermark_enhance.image_engine")
 	cmd.Stdin = bytes.NewReader(body)
 	out, err := cmd.Output()
 	if err != nil {

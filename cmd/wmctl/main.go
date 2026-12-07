@@ -13,7 +13,7 @@ func main() { os.Exit(run(os.Args[1:])) }
 
 func run(args []string) int {
 	if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
-		fmt.Println("Usage: wmctl {start|status|stop} [all|image|file|flow]")
+		fmt.Println("Usage: wmctl {start|status|stop} [all|image|file|flow] | wmctl page")
 		if len(args) == 0 {
 			return 2
 		}
@@ -24,6 +24,15 @@ func run(args []string) int {
 		fmt.Fprintln(os.Stderr, "wmctl:", err)
 		return 2
 	}
+	if len(args) == 1 && args[0] == "page" {
+		info := ipc.Status(root, "image")
+		if info.PageURL == "" {
+			fmt.Fprintln(os.Stderr, "wmctl: start the image service with WATERMARK_PAGE_REFERENCE to enable the page")
+			return 2
+		}
+		fmt.Println(info.PageURL)
+		return 0
+	}
 	if len(args) == 2 && args[0] == "service-run" {
 		if err := worker.Run(root, args[1]); err != nil {
 			fmt.Fprintln(os.Stderr, "wmctl:", err)
@@ -33,7 +42,7 @@ func run(args []string) int {
 	}
 	action := args[0]
 	if len(args) > 2 || (action != "start" && action != "status" && action != "stop") {
-		fmt.Fprintln(os.Stderr, "Usage: wmctl {start|status|stop} [all|image|file|flow]")
+		fmt.Fprintln(os.Stderr, "Usage: wmctl {start|status|stop} [all|image|file|flow] | wmctl page")
 		return 2
 	}
 	services := ipc.Services[:]

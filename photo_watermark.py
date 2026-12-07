@@ -138,7 +138,7 @@ def fit_homography(reference, photo):
     return transform, trusted, count, float(np.median(error))
 
 
-def known_homography(reference, photo, points):
+def known_homography(width, height, photo, points):
     """Use visible TL, TR, BR, BL reference corners supplied in photo pixels."""
     if not isinstance(points, list) or len(points) != 4:
         raise ValueError("corners must be [[TL_x,TL_y],[TR_x,TR_y],[BR_x,BR_y],[BL_x,BL_y]]")
@@ -149,9 +149,9 @@ def known_homography(reference, photo, points):
                  (corners[:, 1] >= 0) & (corners[:, 1] < photo.shape[0]))
     if not in_bounds.all() or not cv.isContourConvex(corners) or cv.contourArea(corners, oriented=True) < 1000:
         raise ValueError("corners must be visible, consistently ordered and form a sufficiently large quadrilateral")
-    target = np.float32([[0, 0], [reference.width - 1, 0], [reference.width - 1, reference.height - 1], [0, reference.height - 1]])
+    target = np.float32([[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]])
     transform = cv.getPerspectiveTransform(corners, target)
-    return transform, np.full((reference.height, reference.width), 255, dtype=np.uint8), 0, None
+    return transform, np.full((height, width), 255, dtype=np.uint8), 0, None
 
 
 def residual(reference, photo_gray):
@@ -206,7 +206,7 @@ def identify(reference, photo, key, candidates, corners=None, cache=None):
     output = Decision(registration="corners" if corners is not None else "features")
     try:
         if corners is not None:
-            transform, trust, count, error = known_homography(reference, photo, corners)
+            transform, trust, count, error = known_homography(reference.width, reference.height, photo, corners)
         else:
             transform, trust, count, error = fit_homography(reference, photo)
     except RegistrationError as exc:
